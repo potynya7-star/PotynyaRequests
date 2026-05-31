@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queue Moderation</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="topbar">
+        <h1>Queue Moderation</h1>
+        <div class="token-box">
+          <input id="adminToken" type="password" placeholder="ADMIN token" autocomplete="off" />
+          <button id="saveTokenBtn" type="button">Save</button>
+        </div>
+      </header>
+
+      <section class="panel now-playing">
+        <h2>Now Playing</h2>
+        <p id="npTitle">-</p>
+        <p id="npMeta" class="muted">-</p>
+        <div class="actions">
+          <button id="pauseBtn" type="button">Pause</button>
+          <button id="resumeBtn" type="button">Resume</button>
+          <button id="skipBtn" type="button">Skip Current</button>
+        </div>
+        <div class="volume-box">
+          <label for="volumeRange">Volume</label>
+          <input id="volumeRange" type="range" min="0" max="100" step="1" value="100" />
+          <span id="volumeValue">100</span>
+          <button id="applyVolumeBtn" type="button">Apply Volume</button>
+        </div>
+      </section>
+
+      <section class="panel queue-panel">
+        <div class="queue-head">
+          <h2>Queue</h2>
+          <button id="clearBtn" type="button" class="danger">Clear Queue</button>
+        </div>
+        <ul id="queueList"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Moderator Chat Commands</h2>
+        <p class="muted">Commands available to channel moderators and broadcaster:</p>
+        <ul class="commands-list">
+          <li><code>!пауза</code> or <code>!pause</code></li>
+          <li><code>!продолжить</code> or <code>!resume</code></li>
+          <li><code>!скип</code> or <code>!skip</code></li>
+          <li><code>!громкость 0-100</code> or <code>!volume 0-100</code></li>
+        </ul>
+      </section>
+
+      <p id="status" class="status">Ready</p>
+    </main>
+
+    <script src="/admin.js" defer></script>
+  </body>
+</html>
